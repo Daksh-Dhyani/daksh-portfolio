@@ -33,6 +33,7 @@ import {
   CERTIFICATES,
 } from "./data/portfolioData";
 import Tilt3DCard from "./components/Tilt3DCard";
+import WireframeBackground from "./components/WireframeBackground";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -47,7 +48,7 @@ const NAV_LINKS = [
 const CATEGORIES = ["All", "AI", "Data Science", "Software"];
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState(null);
@@ -136,48 +137,43 @@ EXPERIENCE & ACHIEVEMENTS
         darkMode ? "bg-[#070b1a] text-zinc-100" : "bg-slate-50 text-zinc-900"
       }`}
     >
-      {/* Colorful Formal Homepage Background (z-0 so it stays visible behind content) */}
+      {/* Floating 3D Wireframe Polyhedron & Aurora Backdrop */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        {/* Base directional gradient */}
         <div
           className={
             darkMode
-              ? "absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(56,189,248,0.22),_transparent_50%),radial-gradient(ellipse_at_top_right,_rgba(139,92,246,0.24),_transparent_52%),radial-gradient(ellipse_at_bottom,_rgba(37,99,235,0.22),_#060914_75%)]"
-              : "absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(56,189,248,0.24),_transparent_55%),radial-gradient(ellipse_at_top_right,_rgba(168,85,247,0.18),_transparent_55%),linear-gradient(180deg,_#f8fafc_0%,_#eef2ff_100%)]"
+              ? "absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(56,189,248,0.2),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(139,92,246,0.22),_transparent_54%),radial-gradient(ellipse_at_bottom,_rgba(37,99,235,0.2),_#060914_78%)]"
+              : "absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(56,189,248,0.2),_transparent_55%),radial-gradient(ellipse_at_top_right,_rgba(14,116,144,0.12),_transparent_55%),linear-gradient(180deg,_#f8fafc_0%,_#f1f5f9_100%)]"
           }
         />
 
-        {/* Animated lightning/aurora orbs */}
-        <div className="absolute -top-28 -left-24 w-[34rem] h-[34rem] rounded-full bg-cyan-400/25 dark:bg-cyan-500/25 blur-[120px] animate-aurora" />
-        <div className="absolute top-12 right-[-8rem] w-[36rem] h-[36rem] rounded-full bg-violet-500/20 dark:bg-fuchsia-500/20 blur-[130px] animate-aurora-reverse" />
-        <div className="absolute bottom-[-10rem] left-1/4 w-[38rem] h-[38rem] rounded-full bg-indigo-500/20 dark:bg-blue-600/25 blur-[130px] animate-aurora" />
+        <WireframeBackground darkMode={darkMode} />
 
-        {/* Subtle grid overlay */}
         <div
           className={`absolute inset-0 ${
-            darkMode ? "bg-grid-dark opacity-70" : "bg-grid-light opacity-80"
+            darkMode ? "bg-grid-dark opacity-50" : "bg-grid-light opacity-55"
           }`}
         />
       </div>
 
       {/* Top Navbar */}
-      <header className="relative z-40 sticky top-0 border-b border-white/10 dark:border-zinc-800/80 bg-white/75 dark:bg-[#070b1a]/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0f172a]/95 text-slate-100 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <a
             href="#home"
-            className="font-semibold tracking-tight text-sm md:text-base flex items-center gap-2"
+            className="font-semibold tracking-tight text-sm md:text-base flex items-center gap-2 text-cyan-300"
           >
             <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] inline-block" />
             <span>Daksh Dhyani</span>
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6 text-sm text-zinc-600 dark:text-zinc-300">
+          <nav className="hidden md:flex items-center gap-6 text-sm text-slate-300">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+                className="hover:text-cyan-300 transition-colors"
               >
                 {link.label}
               </a>
@@ -188,19 +184,19 @@ EXPERIENCE & ACHIEVEMENTS
             <button
               onClick={() => setDarkMode(!darkMode)}
               aria-label="Toggle theme"
-              className="p-2 rounded-lg border border-zinc-300/70 dark:border-zinc-700/80 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors"
+              className="p-2 rounded-lg border border-slate-700 hover:bg-slate-800 transition-colors"
             >
               {darkMode ? (
-                <Sun className="w-4 h-4 text-zinc-300" />
+                <Sun className="w-4 h-4 text-amber-300" />
               ) : (
-                <Moon className="w-4 h-4 text-zinc-700" />
+                <Moon className="w-4 h-4 text-cyan-300" />
               )}
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
-              className="md:hidden p-2 rounded-lg border border-zinc-300/70 dark:border-zinc-700/80"
+              className="md:hidden p-2 rounded-lg border border-slate-700"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -214,7 +210,7 @@ EXPERIENCE & ACHIEVEMENTS
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#070b1a]/95 backdrop-blur-xl overflow-hidden"
+              className="md:hidden border-t border-slate-800 bg-[#0f172a]/98 backdrop-blur-xl overflow-hidden"
             >
               <div className="px-5 py-4 flex flex-col gap-3 text-sm">
                 {NAV_LINKS.map((link) => (
@@ -222,7 +218,7 @@ EXPERIENCE & ACHIEVEMENTS
                     key={link.label}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-1.5 text-zinc-600 dark:text-zinc-300 hover:text-cyan-600 dark:hover:text-cyan-400"
+                    className="py-1.5 text-slate-300 hover:text-cyan-300"
                   >
                     {link.label}
                   </a>
@@ -234,7 +230,7 @@ EXPERIENCE & ACHIEVEMENTS
       </header>
 
       <main className="relative z-10 max-w-6xl mx-auto px-5">
-        {/* HERO SECTION WITH 3D PORTRAIT & COLORFUL AURORA */}
+        {/* HERO SECTION WITH 3D PORTRAIT */}
         <section id="home" className="py-20 md:py-32 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -242,9 +238,9 @@ EXPERIENCE & ACHIEVEMENTS
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-200 backdrop-blur-sm mb-6"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs border border-cyan-500/30 bg-white/80 dark:bg-indigo-500/15 text-cyan-800 dark:text-cyan-200 backdrop-blur-sm mb-6"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 animate-pulse" />
                 Available for AI & Data Science Opportunities
               </motion.div>
 
@@ -261,7 +257,7 @@ EXPERIENCE & ACHIEVEMENTS
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.16 }}
-                className="mt-4 text-xl sm:text-2xl font-light text-zinc-700 dark:text-zinc-200 tracking-tight"
+                className="mt-4 text-xl sm:text-2xl font-light text-slate-700 dark:text-zinc-200 tracking-tight"
               >
                 {PERSONAL_INFO.tagline}
               </motion.p>
@@ -270,7 +266,7 @@ EXPERIENCE & ACHIEVEMENTS
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.22 }}
-                className="mt-6 text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl"
+                className="mt-6 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed max-w-2xl"
               >
                 {PERSONAL_INFO.bio}
               </motion.p>
@@ -283,7 +279,7 @@ EXPERIENCE & ACHIEVEMENTS
               >
                 <a
                   href="#projects"
-                  className="px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 hover:opacity-95 shadow-lg shadow-indigo-500/30 transition-all inline-flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-gradient-to-r from-sky-600 via-indigo-600 to-cyan-500 hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all inline-flex items-center gap-2"
                 >
                   Explore Projects
                   <ArrowUpRight className="w-4 h-4" />
@@ -291,7 +287,7 @@ EXPERIENCE & ACHIEVEMENTS
 
                 <button
                   onClick={handleDownloadResume}
-                  className="px-5 py-2.5 rounded-lg text-sm font-medium border border-zinc-300 dark:border-zinc-700 bg-white/40 dark:bg-white/5 backdrop-blur-sm hover:border-cyan-500/50 hover:bg-white/70 dark:hover:bg-white/10 transition-colors inline-flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-zinc-700 bg-white/85 dark:bg-white/5 backdrop-blur-sm hover:border-cyan-500/60 transition-colors inline-flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   Download Resume
@@ -302,14 +298,14 @@ EXPERIENCE & ACHIEVEMENTS
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="p-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/40 dark:bg-white/5 backdrop-blur-sm hover:border-cyan-500/50 hover:bg-white/70 dark:hover:bg-white/10 transition-colors"
+                  className="p-2.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white/85 dark:bg-white/5 backdrop-blur-sm hover:border-cyan-500/60 transition-colors"
                 >
                   <Github className="w-4 h-4" />
                 </a>
               </motion.div>
             </div>
 
-            {/* Right 3D Interactive Photo Card with Formal Lightning Border */}
+            {/* Right 3D Interactive Photo Card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -317,10 +313,10 @@ EXPERIENCE & ACHIEVEMENTS
               className="lg:col-span-5 flex justify-center lg:justify-end"
             >
               <div className="relative w-full max-w-[340px]">
-                <div className="absolute -inset-1 rounded-[1.75rem] bg-gradient-to-tr from-cyan-500/45 via-indigo-500/45 to-violet-500/45 blur-lg animate-glow-pulse" />
+                <div className="absolute -inset-1 rounded-[1.75rem] bg-gradient-to-tr from-cyan-500/35 via-indigo-500/35 to-sky-400/35 blur-lg animate-glow-pulse" />
 
-                <Tilt3DCard className="relative w-full rounded-3xl p-[2px] bg-gradient-to-tr from-cyan-400/70 via-indigo-500/70 to-violet-500/70">
-                  <div className="relative overflow-hidden rounded-[22px] aspect-[4/5] bg-zinc-900">
+                <Tilt3DCard className="relative w-full rounded-3xl p-[2px] bg-gradient-to-tr from-cyan-400/70 via-indigo-500/70 to-sky-500/70">
+                  <div className="relative overflow-hidden rounded-[22px] aspect-[4/5] bg-slate-900">
                     <img
                       src="/daksh.jpeg"
                       alt="Daksh Dhyani"
@@ -331,7 +327,7 @@ EXPERIENCE & ACHIEVEMENTS
                     />
                     <div
                       style={{ transform: "translateZ(30px)" }}
-                      className="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl border border-cyan-400/30 bg-black/65 backdrop-blur-md text-white shadow-lg"
+                      className="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl border border-cyan-400/30 bg-slate-950/75 backdrop-blur-md text-white shadow-lg"
                     >
                       <p className="text-xs font-semibold tracking-wide">Daksh Dhyani</p>
                       <p className="text-[11px] text-cyan-200/90">
@@ -352,41 +348,37 @@ EXPERIENCE & ACHIEVEMENTS
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="py-20 border-t border-zinc-200/70 dark:border-white/10"
+          className="py-20 border-t border-slate-200/80 dark:border-white/10"
         >
-          <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+          <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
             01 / About
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-10">
-            Mindset & Focus
+            About Me
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="md:col-span-2 p-6 sm:p-8 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md">
-              <p className="text-zinc-700 dark:text-zinc-200 leading-relaxed text-base sm:text-lg">
+            <div className="md:col-span-2 p-6 sm:p-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md shadow-sm">
+              <p className="text-slate-700 dark:text-zinc-200 leading-relaxed text-base sm:text-lg">
                 From Haryana, India and currently pursuing my{" "}
-                <strong className="font-medium text-zinc-900 dark:text-white">
+                <strong className="font-medium text-slate-900 dark:text-white">
                   BCA in Data Science at Chandigarh University
                 </strong>
                 , I enjoy bridging analytical thinking with clean engineering. Whether I am
                 building a Generative AI assistant like{" "}
-                <strong className="font-medium text-zinc-900 dark:text-white">Nexora AI</strong>,
+                <strong className="font-medium text-slate-900 dark:text-white">Nexora AI</strong>,
                 structuring sales dashboards, or learning ethical hacking concepts, my goal is
                 simple: build intelligent systems that feel effortless to use.
               </p>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md flex flex-col justify-between gap-6">
+            <div className="p-6 sm:p-8 rounded-2xl border border-slate-800 bg-[#0f172a] text-slate-100 flex flex-col justify-between gap-6 shadow-md">
               <div>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                  Career Goal
-                </p>
+                <p className="text-xs text-cyan-300 uppercase tracking-wider">Career Goal</p>
                 <p className="mt-1 font-medium text-lg">AI Engineer / Generative AI Developer</p>
               </div>
               <div>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                  Base
-                </p>
+                <p className="text-xs text-cyan-300 uppercase tracking-wider">Base</p>
                 <p className="mt-1 font-medium">Chandigarh • Haryana, India</p>
               </div>
             </div>
@@ -400,9 +392,9 @@ EXPERIENCE & ACHIEVEMENTS
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="py-20 border-t border-zinc-200/70 dark:border-white/10"
+          className="py-20 border-t border-slate-200/80 dark:border-white/10"
         >
-          <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+          <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
             02 / Capabilities
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-10">
@@ -413,19 +405,19 @@ EXPERIENCE & ACHIEVEMENTS
             {SKILLS.map((group, idx) => (
               <div
                 key={group.category}
-                className="p-6 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md hover:border-indigo-500/40 transition-colors"
+                className="p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md hover:border-cyan-500/50 transition-colors shadow-sm"
               >
                 <div className="flex items-center gap-2 mb-5">
-                  {idx === 0 && <Terminal className="w-4 h-4 text-cyan-500" />}
-                  {idx === 1 && <Cpu className="w-4 h-4 text-indigo-400" />}
-                  {idx === 2 && <Database className="w-4 h-4 text-violet-400" />}
+                  {idx === 0 && <Terminal className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />}
+                  {idx === 1 && <Cpu className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
+                  {idx === 2 && <Database className="w-4 h-4 text-sky-600 dark:text-sky-400" />}
                   <h3 className="font-medium text-sm">{group.category}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1.5 text-xs rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-700 dark:text-zinc-200"
+                      className="px-3 py-1.5 text-xs rounded-full border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-zinc-200"
                     >
                       {item}
                     </span>
@@ -436,22 +428,22 @@ EXPERIENCE & ACHIEVEMENTS
           </div>
         </motion.section>
 
-        {/* 4. PROJECTS (3D TILT CARDS + ELECTRIC HOVER BORDER) */}
+        {/* 4. PROJECTS (3D TILT CARDS + DASHBOARD SCREENSHOTS) */}
         <motion.section
           id="projects"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           variants={fadeUp}
-          className="py-20 border-t border-zinc-200/70 dark:border-white/10"
+          className="py-20 border-t border-slate-200/80 dark:border-white/10"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+              <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
                 03 / Work
               </p>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                Selected Projects
+                Featured Projects
               </h2>
             </div>
 
@@ -462,8 +454,8 @@ EXPERIENCE & ACHIEVEMENTS
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors border ${
                     selectedCategory === cat
-                      ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-sm shadow-indigo-500/30"
-                      : "border-zinc-200 dark:border-white/15 text-zinc-600 dark:text-zinc-300 hover:border-cyan-500/50"
+                      ? "bg-[#0f172a] text-cyan-300 border-cyan-500/50"
+                      : "bg-white/85 dark:bg-white/5 border-slate-200 dark:border-white/15 text-slate-700 dark:text-zinc-300 hover:border-cyan-500/50"
                   }`}
                 >
                   {cat}
@@ -477,34 +469,54 @@ EXPERIENCE & ACHIEVEMENTS
               <Tilt3DCard
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer p-6 sm:p-7 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md hover:border-cyan-500/60 dark:hover:border-cyan-400/60 hover:shadow-[0_0_25px_rgba(34,211,238,0.16)] transition-all flex flex-col justify-between h-full"
+                className="group cursor-pointer p-6 sm:p-7 rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 text-slate-100 backdrop-blur-md hover:border-cyan-400/70 hover:shadow-[0_0_25px_rgba(34,211,238,0.16)] transition-all flex flex-col justify-between h-full"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="text-[11px] uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-medium">
+                  {project.previewImage && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-white/10 bg-[#090d1a]">
+                      <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 bg-black/40">
+                        <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                        <span className="ml-2 text-[10px] text-slate-400 truncate">
+                          {project.liveUrl
+                            ? project.liveUrl.replace(/^https?:\/\//, "")
+                            : project.title}
+                        </span>
+                      </div>
+                      <img
+                        src={project.previewImage}
+                        alt={`${project.title} dashboard preview`}
+                        className="w-full h-44 object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <span className="text-[11px] uppercase tracking-wider text-cyan-400 font-medium">
                       {project.category}
                     </span>
                     {project.featured && (
-                      <span className="text-[11px] px-2.5 py-0.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-200">
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-200">
                         Featured
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-xl font-semibold tracking-tight group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
+                  <h3 className="text-xl font-semibold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
                     {project.title}
                   </h3>
-                  <p className="mt-2.5 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-zinc-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="text-[11px] px-2.5 py-1 rounded-md bg-zinc-200/60 dark:bg-white/10 text-zinc-700 dark:text-zinc-200"
+                        className="text-[11px] px-2.5 py-1 rounded-md bg-white/10 text-slate-200"
                       >
                         {t}
                       </span>
@@ -528,7 +540,7 @@ EXPERIENCE & ACHIEVEMENTS
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-white/20 hover:border-cyan-500/60 hover:bg-zinc-200/50 dark:hover:bg-white/10 transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg border border-white/20 hover:border-cyan-400/60 hover:bg-white/10 transition-colors"
                       >
                         <Github className="w-3.5 h-3.5" />
                         Code
@@ -548,27 +560,28 @@ EXPERIENCE & ACHIEVEMENTS
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="py-20 border-t border-zinc-200/70 dark:border-white/10 grid grid-cols-1 md:grid-cols-2 gap-12"
+          className="py-20 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-1 md:grid-cols-2 gap-12"
         >
           <div>
-            <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+            <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
               04 / Education
             </p>
             <h2 className="text-2xl font-semibold tracking-tight mb-8 flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-indigo-400" /> Academic Background
+              <GraduationCap className="w-5 h-5 text-cyan-600 dark:text-cyan-400" /> Academic
+              Background
             </h2>
             <div className="space-y-4">
               {EDUCATION.map((edu) => (
                 <div
                   key={edu.degree}
-                  className="p-5 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md"
+                  className="p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md shadow-sm"
                 >
-                  <p className="text-xs text-cyan-600 dark:text-cyan-400 mb-1">{edu.period}</p>
+                  <p className="text-xs text-cyan-700 dark:text-cyan-400 mb-1">{edu.period}</p>
                   <h3 className="font-medium text-base">{edu.degree}</h3>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-0.5">
+                  <p className="text-sm text-slate-600 dark:text-zinc-300 mt-0.5">
                     {edu.institution}
                   </p>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2.5 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-zinc-400 mt-2.5 leading-relaxed">
                     {edu.details}
                   </p>
                 </div>
@@ -577,23 +590,23 @@ EXPERIENCE & ACHIEVEMENTS
           </div>
 
           <div>
-            <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+            <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
               05 / Leadership & Recognition
             </p>
             <h2 className="text-2xl font-semibold tracking-tight mb-8 flex items-center gap-2">
-              <Award className="w-5 h-5 text-violet-400" /> Achievements
+              <Award className="w-5 h-5 text-indigo-600 dark:text-indigo-400" /> Achievements
             </h2>
             <div className="space-y-4">
               {ACHIEVEMENTS.map((item) => (
                 <div
                   key={item.title}
-                  className="p-5 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md"
+                  className="p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md shadow-sm"
                 >
-                  <p className="text-xs text-indigo-600 dark:text-indigo-300 mb-1">
+                  <p className="text-xs text-indigo-700 dark:text-indigo-300 mb-1">
                     {item.subtitle}
                   </p>
                   <h3 className="font-medium text-base">{item.title}</h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-zinc-400 mt-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -609,29 +622,30 @@ EXPERIENCE & ACHIEVEMENTS
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="py-20 border-t border-zinc-200/70 dark:border-white/10"
+          className="py-20 border-t border-slate-200/80 dark:border-white/10"
         >
-          <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+          <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
             06 / Experience
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-10 flex items-center gap-2">
-            <Briefcase className="w-5 h-5 text-cyan-400" /> Practical Experience
+            <Briefcase className="w-5 h-5 text-cyan-600 dark:text-cyan-400" /> Practical
+            Experience
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {EXPERIENCE.map((exp) => (
               <div
                 key={exp.organization}
-                className="p-6 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md hover:border-indigo-500/40 transition-colors"
+                className="p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md hover:border-cyan-500/40 transition-colors shadow-sm"
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <h3 className="font-semibold text-base">{exp.role}</h3>
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">{exp.period}</span>
+                  <span className="text-xs text-slate-500 dark:text-zinc-400">{exp.period}</span>
                 </div>
-                <p className="text-sm text-indigo-600 dark:text-indigo-300 font-medium">
+                <p className="text-sm text-indigo-700 dark:text-indigo-300 font-medium">
                   {exp.organization}
                 </p>
-                <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                <p className="mt-3 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
                   {exp.description}
                 </p>
               </div>
@@ -646,9 +660,9 @@ EXPERIENCE & ACHIEVEMENTS
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="py-20 border-t border-zinc-200/70 dark:border-white/10"
+          className="py-20 border-t border-slate-200/80 dark:border-white/10"
         >
-          <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+          <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
             07 / Credentials
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-10">
@@ -659,16 +673,16 @@ EXPERIENCE & ACHIEVEMENTS
             {CERTIFICATES.map((cert) => (
               <div
                 key={cert.title}
-                className="p-6 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md flex flex-col justify-between hover:border-cyan-500/40 transition-colors"
+                className="p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md flex flex-col justify-between hover:border-cyan-500/40 transition-colors shadow-sm"
               >
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                  <span className="text-[11px] uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
                     {cert.date}
                   </span>
                   <h3 className="mt-2 font-medium text-base leading-snug">{cert.title}</h3>
-                  <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">{cert.issuer}</p>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-zinc-300">{cert.issuer}</p>
                 </div>
-                <p className="mt-4 pt-4 border-t border-zinc-200/70 dark:border-white/10 text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 text-xs text-slate-500 dark:text-zinc-400">
                   {cert.note}
                 </p>
               </div>
@@ -683,44 +697,44 @@ EXPERIENCE & ACHIEVEMENTS
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="py-20 border-t border-zinc-200/70 dark:border-white/10"
+          className="py-20 border-t border-slate-200/80 dark:border-white/10"
         >
-          <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-3">
+          <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold mb-3">
             08 / Contact
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
             Let’s Build Something Intelligent
           </h2>
-          <p className="text-zinc-600 dark:text-zinc-300 mb-10 max-w-xl">
+          <p className="text-slate-600 dark:text-zinc-300 mb-10 max-w-xl">
             Open to AI / Data Science internships, collaborations, and interesting technical
             projects.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-3">
-              <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md flex items-center justify-between gap-3">
+              <div className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md flex items-center justify-between gap-3">
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
                   className="flex items-center gap-3 text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-cyan-400" />
+                  <Mail className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                   <span>{PERSONAL_INFO.email}</span>
                 </a>
                 <button
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-white/10 transition-colors"
+                  className="p-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors"
                   aria-label="Copy email"
                 >
                   {copiedEmail ? (
                     <Check className="w-4 h-4 text-emerald-500" />
                   ) : (
-                    <Copy className="w-4 h-4 text-zinc-400" />
+                    <Copy className="w-4 h-4 text-slate-500" />
                   )}
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md flex items-center gap-3 text-sm">
-                <Phone className="w-4 h-4 text-indigo-400" />
+              <div className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md flex items-center gap-3 text-sm">
+                <Phone className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>{PERSONAL_INFO.phone}</span>
               </div>
 
@@ -728,17 +742,17 @@ EXPERIENCE & ACHIEVEMENTS
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md flex items-center justify-between text-sm hover:border-cyan-500/60 transition-colors"
+                className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md flex items-center justify-between text-sm hover:border-cyan-500/60 transition-colors"
               >
                 <span className="flex items-center gap-3">
-                  <Github className="w-4 h-4 text-violet-400" />
+                  <Github className="w-4 h-4 text-slate-700 dark:text-zinc-200" />
                   github.com/Daksh-Dhyani
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-zinc-400" />
+                <ArrowUpRight className="w-4 h-4 text-slate-500" />
               </a>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md text-sm flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
+                <div className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md text-sm flex items-center gap-2 text-slate-500 dark:text-zinc-400">
                   <Linkedin className="w-4 h-4" />
                   {PERSONAL_INFO.linkedin ? (
                     <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer">
@@ -748,7 +762,7 @@ EXPERIENCE & ACHIEVEMENTS
                     <span>LinkedIn [Add URL]</span>
                   )}
                 </div>
-                <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md text-sm flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
+                <div className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md text-sm flex items-center gap-2 text-slate-500 dark:text-zinc-400">
                   <Instagram className="w-4 h-4" />
                   {PERSONAL_INFO.instagram ? (
                     <a href={PERSONAL_INFO.instagram} target="_blank" rel="noopener noreferrer">
@@ -763,10 +777,10 @@ EXPERIENCE & ACHIEVEMENTS
 
             <form
               onSubmit={handleContactSubmit}
-              className="p-6 rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md space-y-4"
+              className="p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md space-y-4 shadow-sm"
             >
               <div>
-                <label className="block text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">
+                <label className="block text-xs text-slate-500 dark:text-zinc-400 mb-1.5">
                   Name
                 </label>
                 <input
@@ -775,11 +789,11 @@ EXPERIENCE & ACHIEVEMENTS
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                   placeholder="Your name"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-zinc-300 dark:border-white/15 bg-white dark:bg-black/40 focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-black/40 focus:outline-none focus:border-cyan-500"
                 />
               </div>
               <div>
-                <label className="block text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">
+                <label className="block text-xs text-slate-500 dark:text-zinc-400 mb-1.5">
                   Email
                 </label>
                 <input
@@ -788,11 +802,11 @@ EXPERIENCE & ACHIEVEMENTS
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-zinc-300 dark:border-white/15 bg-white dark:bg-black/40 focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-black/40 focus:outline-none focus:border-cyan-500"
                 />
               </div>
               <div>
-                <label className="block text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">
+                <label className="block text-xs text-slate-500 dark:text-zinc-400 mb-1.5">
                   Message
                 </label>
                 <textarea
@@ -801,12 +815,12 @@ EXPERIENCE & ACHIEVEMENTS
                   value={formState.message}
                   onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                   placeholder="Tell me about your project or opportunity..."
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-zinc-300 dark:border-white/15 bg-white dark:bg-black/40 focus:outline-none focus:border-cyan-500 resize-none"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-black/40 focus:outline-none focus:border-cyan-500 resize-none"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-lg text-sm font-medium bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 text-white hover:opacity-95 shadow-md shadow-indigo-500/25 transition-all inline-flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-lg text-sm font-medium bg-gradient-to-r from-sky-600 via-indigo-600 to-cyan-500 text-white hover:opacity-95 shadow-md shadow-cyan-500/20 transition-all inline-flex items-center justify-center gap-2"
               >
                 {formStatus === "sent" ? (
                   <>
@@ -838,26 +852,36 @@ EXPERIENCE & ACHIEVEMENTS
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-2xl border border-cyan-500/30 bg-white dark:bg-[#0b1024] p-6 sm:p-8 shadow-2xl shadow-cyan-500/15"
+              className="w-full max-w-lg rounded-2xl border border-cyan-500/30 bg-[#0f172a] text-slate-100 p-6 sm:p-8 shadow-2xl shadow-cyan-500/15"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                  <span className="text-[11px] uppercase tracking-wider text-cyan-400">
                     {selectedProject.category}
                   </span>
-                  <h3 className="text-2xl font-semibold tracking-tight mt-1">
+                  <h3 className="text-2xl font-semibold tracking-tight mt-1 text-white">
                     {selectedProject.title}
                   </h3>
                 </div>
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10"
+                  className="p-1.5 rounded-lg hover:bg-white/10"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              {selectedProject.previewImage && (
+                <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#090d1a]">
+                  <img
+                    src={selectedProject.previewImage}
+                    alt={`${selectedProject.title} full dashboard`}
+                    className="w-full h-56 object-cover object-top"
+                  />
+                </div>
+              )}
+
+              <p className="mt-4 text-sm text-slate-300 leading-relaxed">
                 {selectedProject.description}
               </p>
 
@@ -865,7 +889,7 @@ EXPERIENCE & ACHIEVEMENTS
                 {selectedProject.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-xs px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/10 text-zinc-700 dark:text-zinc-200"
+                    className="text-xs px-2.5 py-1 rounded-md bg-white/10 text-slate-200"
                   >
                     {t}
                   </span>
@@ -889,7 +913,7 @@ EXPERIENCE & ACHIEVEMENTS
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border border-zinc-300 dark:border-white/20 hover:border-cyan-500/60 hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border border-white/20 hover:border-cyan-400/60 hover:bg-white/10 transition-colors"
                   >
                     <Github className="w-4 h-4" />
                     View Repository
@@ -902,12 +926,12 @@ EXPERIENCE & ACHIEVEMENTS
       </AnimatePresence>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-zinc-200/70 dark:border-white/10 py-8 mt-10">
-        <div className="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <footer className="relative z-10 border-t border-slate-800/80 bg-[#0f172a] text-slate-400 py-8 mt-10">
+        <div className="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <p>© {new Date().getFullYear()} Daksh Dhyani. Built with React, Vite & Tailwind CSS.</p>
           <a
             href="#home"
-            className="inline-flex items-center gap-1 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
           >
             Back to top <ArrowUp className="w-3.5 h-3.5" />
           </a>
