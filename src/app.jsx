@@ -34,6 +34,11 @@ import {
 } from "./data/portfolioData";
 import Tilt3DCard from "./components/Tilt3DCard";
 import WireframeBackground from "./components/WireframeBackground";
+import Intro3D from "./components/Intro3D";
+
+const LINKEDIN_URL =
+  PERSONAL_INFO.linkedin ||
+  "https://www.linkedin.com/in/daksh-dhyani-671032378/";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -49,6 +54,7 @@ const CATEGORIES = ["All", "AI", "Data Science", "Software"];
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState(null);
@@ -82,6 +88,7 @@ ${PERSONAL_INFO.role}
 ${PERSONAL_INFO.location}
 Email: ${PERSONAL_INFO.email} | Phone: ${PERSONAL_INFO.phone}
 GitHub: ${PERSONAL_INFO.github}
+LinkedIn: ${LINKEDIN_URL}
 
 SUMMARY
 ${PERSONAL_INFO.bio}
@@ -137,7 +144,12 @@ EXPERIENCE & ACHIEVEMENTS
         darkMode ? "bg-[#070b1a] text-zinc-100" : "bg-slate-50 text-zinc-900"
       }`}
     >
-      {/* Floating 3D Wireframe Polyhedron & Aurora Backdrop */}
+      {/* 3D Animated Opening Intro */}
+      <AnimatePresence>
+        {showIntro && <Intro3D onComplete={() => setShowIntro(false)} />}
+      </AnimatePresence>
+
+      {/* Interactive Neural + 3D Wireframe Backdrop */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
           className={
@@ -301,6 +313,16 @@ EXPERIENCE & ACHIEVEMENTS
                   className="p-2.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white/85 dark:bg-white/5 backdrop-blur-sm hover:border-cyan-500/60 transition-colors"
                 >
                   <Github className="w-4 h-4" />
+                </a>
+
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-2.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white/85 dark:bg-white/5 backdrop-blur-sm hover:border-cyan-500/60 transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
                 </a>
               </motion.div>
             </div>
@@ -752,26 +774,38 @@ EXPERIENCE & ACHIEVEMENTS
               </a>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md text-sm flex items-center gap-2 text-slate-500 dark:text-zinc-400">
-                  <Linkedin className="w-4 h-4" />
-                  {PERSONAL_INFO.linkedin ? (
-                    <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer">
-                      LinkedIn
-                    </a>
-                  ) : (
-                    <span>LinkedIn [Add URL]</span>
-                  )}
-                </div>
-                <div className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md text-sm flex items-center gap-2 text-slate-500 dark:text-zinc-400">
-                  <Instagram className="w-4 h-4" />
-                  {PERSONAL_INFO.instagram ? (
-                    <a href={PERSONAL_INFO.instagram} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md text-sm flex items-center justify-between hover:border-cyan-500/60 transition-colors"
+                >
+                  <span className="flex items-center gap-2 text-slate-700 dark:text-zinc-200">
+                    <Linkedin className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                    LinkedIn
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
+                </a>
+
+                {PERSONAL_INFO.instagram ? (
+                  <a
+                    href={PERSONAL_INFO.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md text-sm flex items-center justify-between hover:border-cyan-500/60 transition-colors"
+                  >
+                    <span className="flex items-center gap-2 text-slate-700 dark:text-zinc-200">
+                      <Instagram className="w-4 h-4 text-pink-500" />
                       Instagram
-                    </a>
-                  ) : (
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
+                  </a>
+                ) : (
+                  <div className="p-4 rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/88 dark:bg-slate-900/75 backdrop-blur-md text-sm flex items-center gap-2 text-slate-500 dark:text-zinc-400">
+                    <Instagram className="w-4 h-4" />
                     <span>Instagram [Add URL]</span>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
 
