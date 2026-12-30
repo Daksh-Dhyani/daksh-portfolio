@@ -6,7 +6,7 @@ export const PERSONAL_INFO = {
   email: "dakshmadal72@gmail.com",
   phone: "+91 8053964115",
   github: "https://github.com/Daksh-Dhyani",
-  linkedin: "", // Add your LinkedIn profile URL here when ready
+  linkedin: "https://www.linkedin.com/in/daksh-dhyani-671032378/",
   instagram: "", // Add your Instagram profile URL here when ready
   bio: "I am a BCA Data Science student at Chandigarh University driven by a builder's mindset. My focus is on AI Engineering, Generative AI, and turning raw data into clean, practical software that solves real-world problems.",
 };
@@ -44,6 +44,17 @@ export const PROJECTS = [
     liveUrl: "https://nexora-ai-global.streamlit.app/",
     githubUrl: "",
     featured: true,
+  },
+  {
+    id: "nuvnotch",
+    title: "NuvNotch (Windows 10 & 11)",
+    category: "Software",
+    featured: true,
+    description:
+      "A Dynamic Island-style desktop workspace utility for Windows 10 and 11 featuring Gemini voice commands, offline wake-word detection, focus timers, media controls, and live system rings.",
+    tech: ["Python", "Gemini AI", "Vosk", "PyInstaller", "Windows"],
+    liveUrl: "https://daksh-dhyani.github.io/notch-for-windows/",
+    githubUrl: "https://github.com/Daksh-Dhyani/notch-for-windows",
   },
   {
     id: "retail-sales-dashboard",
