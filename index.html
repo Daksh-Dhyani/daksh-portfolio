@@ -25,6 +25,9 @@
     />
     <meta property="og:image" content="https://your-vercel-domain.vercel.app/daksh.jpeg" />
     <meta property="og:url" content="https://your-vercel-domain.vercel.app/" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/daksh.jpeg" />
 
     <!-- JSON-LD Person Structured Data -->
     <script type="application/ld+json">
@@ -64,5 +67,12 @@
   <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+}
+</script>
   </body>
 </html>
