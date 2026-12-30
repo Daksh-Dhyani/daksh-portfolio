@@ -146,7 +146,7 @@ EXPERIENCE & ACHIEVEMENTS
     >
       {/* 3D Animated Opening Intro */}
       <AnimatePresence>
-        {showIntro && <Intro3D onComplete={() => setShowIntro(false)} />}
+      {showIntro && <Intro3D mode="side" onComplete={() => setShowIntro(false)} />}
       </AnimatePresence>
 
       {/* Interactive Neural + 3D Wireframe Backdrop */}
