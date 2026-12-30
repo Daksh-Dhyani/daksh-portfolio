@@ -1,97 +1,109 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
+// Easy tweaks: adjust timing (in ms) or colors here
+const TIMING = {
+  bloomDuration: 950,   // Time before petals burst & doors start opening
+  totalDuration: 2400,  // Total intro length before unmounting
+};
+
+const THEME = {
+  doorBg: "bg-[#06080f]", // Deep obsidian/charcoal
+  seamGlow: "from-transparent via-cyan-300 to-transparent shadow-[0_0_24px_#67e8f9]",
+  petalStyle:
+    "border-white/30 bg-gradient-to-t from-slate-900/70 via-cyan-400/20 to-white/10 shadow-[0_0_20px_rgba(103,232,249,0.18)]",
+  nameGradient: "from-white via-slate-200 to-cyan-300",
+};
+
 export default function Intro3D({ onComplete }) {
+  const [stage, setStage] = useState("bloom"); // "bloom" -> "open"
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      onComplete();
-    }, 2300);
-    return () => clearTimeout(timer);
+    const openTimer = setTimeout(() => setStage("open"), TIMING.bloomDuration);
+    const doneTimer = setTimeout(() => onComplete(), TIMING.totalDuration);
+
+    return () => {
+      clearTimeout(openTimer);
+      clearTimeout(doneTimer);
+    };
   }, [onComplete]);
 
+  const isOpening = stage === "open";
+  const petals = Array.from({ length: 8 }, (_, i) => i * 45);
+
   return (
-    <motion.div
-      initial={{ opacity: 1 }}
-      exit={{
-        opacity: 0,
-        scale: 1.12,
-        filter: "blur(10px)",
-        transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-      }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#040714] text-white overflow-hidden"
-    >
-      {/* Ambient Electric Glow Behind 3D Emblem */}
-      <div className="pointer-events-none absolute w-[28rem] h-[28rem] rounded-full bg-cyan-500/20 blur-[120px]" />
-      <div className="pointer-events-none absolute w-[22rem] h-[22rem] rounded-full bg-indigo-600/25 blur-[100px]" />
-
-      {/* 3D Rotating Cube / Rings */}
-      <div className="relative mb-10 flex items-center justify-center" style={{ perspective: "900px" }}>
-        <motion.div
-          animate={{ rotateX: [0, 360], rotateY: [0, 360] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
-          className="relative w-24 h-24"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          {/* 6 Faces of the 3D Wireframe Cube */}
-          {[
-            "translateZ(48px)",
-            "rotateY(180deg) translateZ(48px)",
-            "rotateY(90deg) translateZ(48px)",
-            "rotateY(-90deg) translateZ(48px)",
-            "rotateX(90deg) translateZ(48px)",
-            "rotateX(-90deg) translateZ(48px)",
-          ].map((transform, idx) => (
-            <div
-              key={idx}
-              style={{ transform }}
-              className="absolute inset-0 rounded-xl border border-cyan-400/70 bg-indigo-500/10 shadow-[0_0_20px_rgba(34,211,238,0.25)] backdrop-blur-sm"
-            />
-          ))}
-        </motion.div>
-
-        {/* Orbiting Ring */}
-        <motion.div
-          animate={{ rotateZ: 360 }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-          className="absolute w-40 h-40 rounded-full border border-dashed border-indigo-400/40"
-        />
-      </div>
-
-      {/* 3D Title Reveal */}
+    <div className="fixed inset-0 z-[100] flex overflow-hidden pointer-events-auto">
+      {/* Left Sliding Door */}
       <motion.div
-        initial={{ opacity: 0, y: 20, rotateX: 45 }}
-        animate={{ opacity: 1, y: 0, rotateX: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="text-center px-4"
+        initial={{ x: 0 }}
+        animate={{ x: isOpening ? "-100%" : 0 }}
+        transition={{ duration: 1.05, delay: 0.2, ease: [0.77, 0, 0.175, 1] }}
+        className={`relative w-1/2 h-full ${THEME.doorBg} border-r border-white/15 flex items-center justify-end pr-4 sm:pr-10`}
       >
-        <p className="text-[11px] uppercase tracking-[0.35em] text-cyan-400 mb-2">
-          Initializing Portfolio
-        </p>
-        <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight bg-gradient-to-r from-cyan-300 via-indigo-300 to-violet-300 bg-clip-text text-transparent">
-          DAKSH DHYANI
-        </h1>
-        <p className="mt-2 text-xs sm:text-sm text-slate-400 tracking-wide">
-          AI Engineer • Data Science • Builder
-        </p>
+        <motion.span
+          initial={{ opacity: 0, x: -24 }}
+          animate={{ opacity: isOpening ? 0 : 1, x: isOpening ? -40 : 0 }}
+          transition={{ duration: 0.55 }}
+          className="text-3xl sm:text-6xl font-semibold tracking-tight text-white select-none"
+        >
+          DAKSH
+        </motion.span>
       </motion.div>
 
-      {/* Animated Loading Bar */}
-      <div className="mt-8 w-52 h-1 rounded-full bg-white/10 overflow-hidden">
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={{ x: "0%" }}
-          transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full w-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-violet-500"
-        />
+      {/* Right Sliding Door */}
+      <motion.div
+        initial={{ x: 0 }}
+        animate={{ x: isOpening ? "100%" : 0 }}
+        transition={{ duration: 1.05, delay: 0.2, ease: [0.77, 0, 0.175, 1] }}
+        className={`relative w-1/2 h-full ${THEME.doorBg} border-l border-white/15 flex items-center justify-start pl-4 sm:pl-10`}
+      >
+        <motion.span
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: isOpening ? 0 : 1, x: isOpening ? 40 : 0 }}
+          transition={{ duration: 0.55 }}
+          className={`text-3xl sm:text-6xl font-semibold tracking-tight bg-gradient-to-r ${THEME.nameGradient} bg-clip-text text-transparent select-none`}
+        >
+          DHYANI
+        </motion.span>
+      </motion.div>
+
+      {/* Center Blooming Flower Overlay */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        {petals.map((deg, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ rotate: deg - 30, scale: 0.15, opacity: 0 }}
+            animate={
+              isOpening
+                ? { rotate: deg + 40, scale: 2.6, opacity: 0 }
+                : { rotate: deg, scale: 1, opacity: 0.85 }
+            }
+            transition={{
+              duration: isOpening ? 0.65 : 0.75,
+              delay: isOpening ? idx * 0.015 : idx * 0.03,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            style={{ transformOrigin: "50% 100%" }}
+            className={`absolute -top-24 w-20 h-32 rounded-t-full rounded-b-[40%] border backdrop-blur-md ${THEME.petalStyle}`}
+          />
+        ))}
       </div>
+
+      {/* Center Glowing Seam */}
+      <motion.div
+        initial={{ scaleY: 0, opacity: 0.9 }}
+        animate={{ scaleY: isOpening ? 0 : 1, opacity: isOpening ? 0 : 0.9 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+        className={`pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 w-[1.5px] h-full bg-gradient-to-b ${THEME.seamGlow}`}
+      />
 
       {/* Skip Button */}
       <button
         onClick={onComplete}
-        className="mt-6 text-[11px] uppercase tracking-widest text-slate-500 hover:text-cyan-300 transition-colors"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-[11px] uppercase tracking-[0.25em] text-slate-400 hover:text-white transition-colors"
       >
-        Skip Intro →
+        Skip →
       </button>
-    </motion.div>
+    </div>
   );
 }
